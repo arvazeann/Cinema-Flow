@@ -1,0 +1,10 @@
+# Compiled binaries and object files
+/cineflow
+/cineflow.exe
+*.o
+
+# Runtime data and interrupted-save temporary files
+/data/cineflow.db
+/data/cineflow.db.tmp.*
+/data/cineflow.db.v1.bak
+.vscode/
