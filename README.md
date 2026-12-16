@@ -8,8 +8,11 @@ Proyek ini dibuat untuk **Tugas Projek kelompok berbasis bahasa C**.
 
 | Nama | NIM |
 |---|---|
-| Rafif Arvazean | (isi) |
-| (isi) | (isi) |
+| Daffa Hibatullah Javier | 21114022610013 |
+| Fadhilah Ramadhani Wulanudin | 21114022610015 |
+| Jeason Febriano Irawan Pamo | 21114022610023 |
+| Rafif Arvazean | 21114022610041 |
+| Zaena Nur Azizah | 21114022610049 |
 
 ## Daftar isi
 
