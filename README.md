@@ -84,15 +84,15 @@ Pastikan `gcc` sudah terpasang (di Windows bisa lewat MSYS2 atau MinGW).
 **Windows (PowerShell)**
 
 ```powershell
-gcc main.c -o netflix.exe
-.\netflix.exe
+gcc -Iinclude src\*.c -o cineflow.exe
+cineflow.exe
 ```
 
 **Linux**
 
 ```sh
-gcc main.c -o netflix
-./netflix
+gcc -Iinclude src\*.c -o cineflow.exe
+cineflow.exe
 ```
 
 Catatan:
