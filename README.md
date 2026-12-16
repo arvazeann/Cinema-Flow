@@ -1,6 +1,6 @@
 # CineFlow - Simulasi Netflix (Bahasa C)
 
-CineFlow adalah program simulasi layanan streaming video yang dijalankan di terminal. Pengguna bisa melihat katalog film dan series, menyusun watchlist, memutar video (simulasi), menghentikan dan melanjutkan tontonan, melihat riwayat, mencari video, dan memberi rating. Seluruh kode ada dalam satu file: `main.c`.
+CineFlow adalah program simulasi layanan streaming video yang dijalankan di terminal. Pengguna bisa melihat katalog film dan series, menyusun watchlist, memutar video (simulasi), menghentikan dan melanjutkan tontonan, melihat riwayat, mencari video, dan memberi rating. Kode dibagi per modul: file `.c` di folder `src/` dan header di folder `include/`.
 
 Proyek ini dibuat untuk **Tugas Projek kelompok berbasis bahasa C**.
 
@@ -43,8 +43,8 @@ Tugas ini meminta program C yang mensimulasikan fitur dasar layanan streaming: m
 |---|---|
 | Bahasa | C11 |
 | Library standar | `stdio`, `stdlib`, `string`, `ctype`, `time`, `limits`, `math`, `errno`, `signal`, `stdarg`, `stddef` |
-| Khusus Windows | `windows.h`, `conio.h`, `io.h`, `direct.h`, `process.h` |
-| Khusus Linux | `termios.h`, `unistd.h`, `sys/select.h`, `sys/ioctl.h`, `fcntl.h` |
+| Khusus Windows | `windows.h`, `conio.h`, `io.h`, `direct.h`, `process.h`, `fcntl.h`, `sys/stat.h` |
+| Khusus Linux | `termios.h`, `unistd.h`, `sys/select.h`, `sys/ioctl.h`, `sys/stat.h`, `fcntl.h` |
 | Tampilan | kotak ASCII dan warna ANSI |
 
 ## 2. Fitur
@@ -85,19 +85,19 @@ Pastikan `gcc` sudah terpasang (di Windows bisa lewat MSYS2 atau MinGW).
 
 ```powershell
 gcc -Iinclude src\*.c -o cineflow.exe
-cineflow.exe
+.\cineflow.exe
 ```
 
 **Linux**
 
 ```sh
-gcc -Iinclude src\*.c -o cineflow.exe
-cineflow.exe
+gcc -Iinclude src/*.c -o cineflow
+./cineflow
 ```
 
 Catatan:
 
-- Jalankan perintah di folder yang berisi `main.c`.
+- Jalankan perintah di folder root proyek (yang berisi `src` dan `include`).
 - Folder `data` dibuat otomatis di tempat program dijalankan.
 - Pakai Windows Terminal, PowerShell, atau CMD. MinTTY (Git Bash) tidak mendukung player.
 - Untuk memeriksa warning: tambahkan `-std=c11 -Wall -Wextra -Wpedantic -Werror`.
@@ -142,7 +142,7 @@ flowchart TD
     M --> X[Exit]
 ```
 
-Setiap perubahan langsung disimpan. Dari layar mana pun, tekan `0` untuk kembali.
+Setiap perubahan langsung disimpan. Di layar menu, tekan `0` untuk kembali.
 
 Menu ditekan angkanya tanpa Enter. Isian teks diakhiri Enter; isian kosong berarti batal.
 
@@ -272,12 +272,12 @@ Penyimpanan ditulis ke file sementara lebih dulu, lalu menggantikan file lama. F
 
 ## 8. Penjelasan kode per bagian
 
-Cari komentar `BAGIAN n` di `main.c`.
+Kode dibagi ke beberapa file di `src/`. Nama file tiap bagian tertulis di judulnya.
 
-### Bagian 1: Struktur data dan deklarasi
+### Bagian 1: Struktur data dan deklarasi (`include/*.h`)
 Semua `struct`, `enum`, dan prototipe fungsi. `Status` dipakai sebagai kode hasil operasi.
 
-### Bagian 2: Katalog video
+### Bagian 2: Katalog video (`video.c`)
 
 | Fungsi | Penjelasan |
 |---|---|
@@ -287,7 +287,7 @@ Semua `struct`, `enum`, dan prototipe fungsi. `Status` dipakai sebagai kode hasi
 | `video_set_user_rating()` | Menyimpan rating |
 | `video_average_rating()` | Menghitung rata-rata |
 
-### Bagian 3: Watchlist
+### Bagian 3: Watchlist (`watchlist.c`)
 
 | Fungsi | Penjelasan |
 |---|---|
@@ -296,7 +296,7 @@ Semua `struct`, `enum`, dan prototipe fungsi. `Status` dipakai sebagai kode hasi
 | `watchlist_remove_video()` | Mengeluarkan video |
 | `watchlist_rename()`, `watchlist_delete()` | Edit dan hapus daftar |
 
-### Bagian 4: Riwayat, pemutaran, pencarian
+### Bagian 4: Riwayat, pemutaran, pencarian (`history.c`, `playback.c`, `search.c`)
 
 | Fungsi | Penjelasan |
 |---|---|
@@ -305,7 +305,7 @@ Semua `struct`, `enum`, dan prototipe fungsi. `Status` dipakai sebagai kode hasi
 | `playback_start()`, `playback_stop()` | Memulai dan menghentikan pemutaran |
 | `search_matches()` | Mencocokkan judul atau kategori |
 
-### Bagian 5: Logika aplikasi
+### Bagian 5: Logika aplikasi (`app.c`)
 
 | Fungsi | Penjelasan |
 |---|---|
@@ -314,7 +314,7 @@ Semua `struct`, `enum`, dan prototipe fungsi. `Status` dipakai sebagai kode hasi
 | `app_remove_video()` | Menghapus video dari katalog, watchlist, dan riwayat |
 | `app_rate_watched_video()` | Rating hanya untuk video yang sudah ditonton |
 
-### Bagian 6: Penyimpanan
+### Bagian 6: Penyimpanan (`storage.c`, `storage_platform.c`)
 
 | Fungsi | Penjelasan |
 |---|---|
@@ -322,7 +322,7 @@ Semua `struct`, `enum`, dan prototipe fungsi. `Status` dipakai sebagai kode hasi
 | `storage_save()` | Menyimpan lewat file sementara |
 | `write_escaped()`, `unescape_field()` | Mengamankan karakter pemisah |
 
-### Bagian 7: Terminal
+### Bagian 7: Terminal (`terminal_platform.c`)
 Memakai `#ifdef _WIN32` agar satu kode berjalan di dua sistem.
 
 | Fungsi | Penjelasan |
@@ -331,7 +331,7 @@ Memakai `#ifdef _WIN32` agar satu kode berjalan di dua sistem.
 | `terminal_size()` | Membaca ukuran terminal |
 | `terminal_monotonic_seconds()` | Waktu untuk progress pemutaran |
 
-### Bagian 8: Tampilan
+### Bagian 8: Tampilan (`ui.c`)
 
 | Fungsi | Penjelasan |
 |---|---|
@@ -339,7 +339,7 @@ Memakai `#ifdef _WIN32` agar satu kode berjalan di dua sistem.
 | `ui_row()`, `ui_split()`, `ui_wrap()` | Isi kotak |
 | `ui_key()`, `ui_prompt()`, `ui_confirm()` | Input pengguna |
 
-### Bagian 9: Player animasi
+### Bagian 9: Player animasi (`player.c`)
 
 | Fungsi | Penjelasan |
 |---|---|
@@ -354,7 +354,7 @@ Memakai `#ifdef _WIN32` agar satu kode berjalan di dua sistem.
 3. Tombol dibaca tanpa Enter, lalu layar digambar ulang di posisi yang sama agar tidak berkedip.
 4. Saat stop, posisi disimpan. Saat tamat, film ditandai selesai.
 
-### Bagian 10: Menu dan layar
+### Bagian 10: Menu dan layar (`cli.c`)
 
 | Fungsi | Penjelasan |
 |---|---|
@@ -364,7 +364,7 @@ Memakai `#ifdef _WIN32` agar satu kode berjalan di dua sistem.
 | `watchlist_screen()` | Kelola watchlist |
 | `search_screen()`, `settings_screen()` | Pencarian dan pengaturan |
 
-### Bagian 11: Program utama
+### Bagian 11: Program utama (`main.c`)
 `main()` memuat data (atau membuat data contoh), menjalankan menu, lalu menyimpan sebelum keluar.
 
 ## 9. Keputusan desain
@@ -376,7 +376,7 @@ Memakai `#ifdef _WIN32` agar satu kode berjalan di dua sistem.
 | Penyimpanan | File teks berversi | Mudah diperiksa dan tetap membaca data lama |
 | Navigasi | Tombol angka, `0` untuk kembali | Tidak perlu menghafal banyak perintah |
 | Pemutaran | Animasi berbasis waktu nyata | Terasa seperti player; `F` mempercepat demo |
-| Satu file | Semua di `main.c`, dibagi 11 bagian | Mudah dikumpulkan dan tetap mudah dicari |
+| Struktur kode | Dipecah per modul di `src/` dan `include/` | Tiap file punya satu tanggung jawab, lebih mudah dicari dan dikerjakan berkelompok |
 
 ## 10. Batas dan validasi input
 
@@ -391,8 +391,8 @@ Memakai `#ifdef _WIN32` agar satu kode berjalan di dua sistem.
 | Tahun | 1888-2100 |
 | Rating | 1-5 |
 
-- Input angka diulang sampai valid.
-- Tombol yang tidak dikenal menampilkan pesan, bukan menghentikan program.
+- Input angka di form film diulang sampai valid. Rating yang tidak valid menampilkan pesan lalu kembali ke detail.
+- Tombol yang tidak dikenal tidak menghentikan program. Di sebagian besar menu muncul pesan; di player tombol diabaikan, dan di layar pilih watchlist kembali ke detail.
 - Karakter kontrol pada teks diganti spasi.
 - Hapus film, watchlist, atau riwayat meminta konfirmasi.
 - `Ctrl+C` mengembalikan terminal ke kondisi normal.
